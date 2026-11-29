@@ -17,4 +17,4 @@ flutter build web --release --base-href /NOME-DO-REPOSITORIO/
 
 Os prints e o logo da pasta `assets/` são usados na landing. O diretório `build/web` é gerado na compilação e não precisa ser versionado.
 
-O APK Android é publicado junto com a versão web a partir de `web/app-release.apk`. O botão Android da landing informa sobre a instalação manual e inicia o download; o botão iOS abre a página do Meu Alley na App Store.
+O APK Android é publicado junto com a versão web a partir de `web/app-release.apk`. O botão Android da landing informa sobre a instalação manual e inicia o download; o botão iOS abre a página do Meu Alley na App Store..
