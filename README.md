@@ -1,20 +1,77 @@
-# Meu Alley — landing page
+# Meu Alley
 
-Landing page responsiva do Meu Alley, feita em Flutter Web e preparada para GitHub Pages.
+Landing page oficial do **Meu Alley**, um aplicativo para ajudar visitantes de eventos de cultura pop a descobrir artistas, encontrar mesas e organizar o que querem fazer durante o evento.
 
-## Publicar no GitHub Pages
+🌐 **Acesse:** [meualley.com.br](https://meualley.com.br)
 
-1. Envie o projeto para o GitHub.
-2. No repositório, abra **Settings → Pages** e escolha **GitHub Actions** como fonte de publicação. Para usar um domínio personalizado, configure-o também nessa página.
-3. Envie um commit para iniciar o workflow **Deploy web to GitHub Pages**. Ele compila o site e publica o resultado; com o domínio personalizado configurado em `web/CNAME`, o caminho base será `/`. Sem domínio, o caminho é configurado para repositórios de projeto e sites `*.github.io`.
+<p align="center">
+  <img src="assets/logoV2.png" alt="Logo do Meu Alley" width="160">
+</p>
 
-Para compilar localmente:
+## Sobre o Meu Alley
+
+O app reúne recursos para planejar a visita ao Artists' Valley / Artists' Alley:
+
+- explorar artistas e encontrar suas mesas;
+- favoritar artistas e organizar os dias de visita;
+- montar uma lista de itens para autógrafos, compras e lembretes;
+- consultar o mapa e planejar o trajeto pelo evento.
+
+O site apresenta esses recursos e direciona para baixar o app:
+
+- [App Store (iOS)](https://apps.apple.com/br/app/meu-alley/id6755940051)
+- [Baixar APK para Android](https://meualley.com.br/app-release.apk) — instalação manual; o app não está disponível na Google Play.
+
+## Tecnologias
+
+- [Flutter](https://flutter.dev/) para a interface web;
+- [Dart](https://dart.dev/);
+- GitHub Actions e GitHub Pages para publicação.
+
+A versão do Flutter usada pelo projeto está definida em `.fvmrc`.
+
+## Executar localmente
+
+É necessário ter o [Flutter](https://docs.flutter.dev/get-started/install) instalado. Com o [FVM](https://fvm.app/) (recomendado para usar a versão fixada pelo projeto):
 
 ```sh
-flutter pub get
-flutter build web --release --base-href /
+fvm install
+fvm flutter pub get
+fvm flutter run -d chrome
 ```
 
-Os prints e o logo da pasta `assets/` são usados na landing. O arquivo `web/CNAME` identifica o domínio personalizado. O diretório `build/web` é gerado na compilação e não precisa ser versionado.
+Para gerar uma versão web de produção:
 
-O APK Android é publicado junto com a versão web a partir de `web/app-release.apk`. O botão Android da landing informa sobre a instalação manual e inicia o download; o botão iOS abre a página do Meu Alley na App Store..
+```sh
+fvm flutter build web --release --base-href /
+```
+
+## Publicação
+
+O deploy é feito pelo workflow [Deploy web to GitHub Pages](.github/workflows/deploy.yml), que compila o projeto e publica `build/web` no GitHub Pages.
+
+Para configurar a publicação em um fork ou repositório próprio:
+
+1. Em **Settings → Pages**, selecione **GitHub Actions** como fonte de publicação.
+2. Para usar um domínio personalizado, configure o domínio no GitHub Pages e atualize `web/CNAME` com o nome do domínio.
+3. Configure os registros DNS do domínio para apontar ao GitHub Pages. Consulte a [documentação do GitHub sobre domínios personalizados](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site).
+4. Envie as alterações para iniciar o workflow.
+
+O workflow usa `/` como caminho base quando `web/CNAME` está presente ou quando o site é publicado em um domínio `*.github.io`. Para outros repositórios sem domínio personalizado, usa o caminho do repositório.
+
+## Estrutura do projeto
+
+```text
+lib/main.dart             # Landing page
+assets/logoV2.png         # Logo
+assets/prints/            # Capturas de tela do app
+web/                      # Arquivos estáticos e domínio personalizado
+.github/workflows/        # Build e publicação
+```
+
+## Testes e análise
+
+```sh
+fvm flutter analyze
+fvm flutter test
+```
