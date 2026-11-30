@@ -27,7 +27,7 @@ jobs:
       - name: Build web app
         shell: bash
         run: |
-          if [[ "$GITHUB_REPOSITORY" == */*.github.io ]]; then
+          if [[ -f web/CNAME || "$GITHUB_REPOSITORY" == */*.github.io ]]; then
             BASE_HREF="/"
           else
             REPOSITORY_NAME="${GITHUB_REPOSITORY#*/}"
